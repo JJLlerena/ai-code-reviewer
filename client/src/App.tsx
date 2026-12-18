@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { mockResponse } from './mockData';
+// import { mockResponse } from './mockData';
 
 async function postData(url ="", data={}) {
   try{
