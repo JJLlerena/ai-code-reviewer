@@ -48,14 +48,15 @@ function App() {
   const [response, setResponse] = useState<ReviewResponse | null>(null);
   const [code, setCode] = useState('');
   const [isloading, setisLoading] = useState(false);
+  const API_URL = import.meta.env.VITE_API_URL
 
   async function handleSubmit() {
-    // const json = await postData('http://localhost:3000/api/review', { code });
-    // setResponse(json);
+    const json = await postData(API_URL, { code });
+    setResponse(json);
     setisLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 8000)); // Simulate network delay 
-    setResponse(mockResponse);
-    setisLoading(false);
+    //await new Promise(resolve => setTimeout(resolve, 8000)); // Simulate network delay 
+    //setResponse(mockResponse);
+    //setisLoading(false);
   }
 
 
